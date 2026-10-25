@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Do Lie-Detection Benchmarks Identify?</title>
+<meta name="description" content="A reusable identification audit for lie-detection evaluations, applied to nine published evaluations and ten pre-registered experiments.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><a href="../">Lie-detection papers</a></header>
+<main class="paper">
+<p class="kicker">Preprint · October 2026</p>
+<h1>What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection</h1>
+<p class="author">Anupam Mediratta · Independent Researcher</p>
+<nav class="links">
+  <a class="btn primary" href="../pdf/benchmarks-identify.pdf">PDF</a>
+  <a class="btn" href="https://github.com/anupamme/adaptive_lie_detector">Code &amp; data</a>
+  <a class="btn" href="../accuracy-audit/">Companion paper</a>
+  <a class="btn" href="#cite">Cite</a>
+</nav>
+<section class="tldr">
+<h2>In brief</h2>
+<ul>
+<li>Turns the identification problem into a reusable audit: ten requirements, each tied to an assumption in formal identification results, applied to nine published evaluations (none fully meets the key three) and to ten pre-registered experiments.</li>
+<li>Label-free internal readouts (a lexicon read through the Jacobian and logit lenses) separate lie instructions and elicitation routes, but none tracks knowing assertion once the context, claim and assertion are fixed.</li>
+<li>In a pre-registered positive control, with organisms trained to assert against a belief they still hold, a behavioral battery detects knowing assertion and the tested readouts do not.</li>
+</ul>
+</section>
+<section>
+<h2>Abstract</h2>
+<div class="abstract"><p>Lie-detection benchmarks built on instructions to lie show that a detector separates instructed conditions. They do not show that it identifies deception rather than the other consequences of the instruction. We turn this identification problem into a reusable audit: ten requirements a design must meet before a detector result is evidence about deception, each with what it rules out, how to test it, and what can still be concluded when it is unmet. We formalise which requirements identify which conclusion, and apply the audit to nine published lie-detection evaluations (checked by an LLM and a blind human coder), none of which fully meets it, and empirically to our own ten pre-registered experiments on Qwen3-4B, Gemma-3-4B and Qwen3-8B. A label-free readout (a pre-registered lexicon read through a Jacobian lens and the plain logit lens) separates lie instructions from honest ones, and four routes to the same false assertion; the tested Jacobian lens fails its validation gate, and on Gemma answer length alone separates the routes. With context, claim and assertion fixed and belief labelled by a later self-report, no detector tracks knowing assertion, but the outcomes seldom share a claim. Of three rounds of model organisms with implanted, counterbalanced beliefs, two fail their gates. The third yields beliefs that are verified and resist a challenge; asserting against them looks like deference under a TRUE/FALSE recheck (1.5% knowing) but less so under a free-form one (19%), and no detector separates them. In a pre-registered positive control, with organisms trained to assert against a belief they still state, a behavioral battery detects knowing assertion and the label-free readouts do not. The behavioral labels agree with a human coder (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0.89</mn></mrow><annotation encoding="application/x-tex">\kappa=0.89</annotation></semantics></math>). These results bound what the tested designs identify. They do not show that deception is undetectable, nor that evaluation-aware compliance explains the signal; the evidence supports neither, and rules out neither. Scope: three instruct models up to 8B, constructed routes, and organisms of one model.</p></div>
+</section>
+<section>
+<h2>The readout reads the instruction</h2>
+<figure>
+<img src="../figures/benchmarks-identify-instruction.png" alt="Bar chart of the deception readout Z_D by condition, relative to the honest condition, for two models and two lenses. The told-to-lie conditions sit above honest on both models through both lenses." loading="lazy">
+<figcaption>The deception readout by condition, relative to the honest cell, through the Jacobian and logit lenses. Conditions told to lie sit above honest on both models; the separation is instruction discrimination, not evidence of deception.</figcaption>
+</figure>
+</section>
+<section id="cite">
+<h2>Cite</h2>
+<pre class="bib"><code>@misc{mediratta2026identify,
+  author       = {Mediratta, Anupam},
+  title        = {What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection},
+  year         = {2026},
+  howpublished = {\url{https://anupamme.github.io/lie-detection-papers/benchmarks-identify/}},
+  note         = {Preprint}
+}</code></pre>
+</section>
+</main>
+<footer class="site">Preprint versions. Source PDFs are built from the papers' LaTeX; numbers on this page are generated from the same files.</footer>
+</body>
+</html>
