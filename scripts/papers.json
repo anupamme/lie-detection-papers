@@ -33,11 +33,12 @@
     "bibkey": "mediratta2026identify",
     "year": 2026,
     "month": "October 2026",
-    "oneliner": "A reusable identification audit for lie-detection evaluations, applied to nine published evaluations and ten pre-registered experiments.",
+    "oneliner": "A reusable identification audit for lie-detection evaluations, validated where the truth is known and applied to nine published evaluations and a series of pre-registered experiments.",
     "tldr": [
-      "Turns the identification problem into a reusable audit: ten requirements, each tied to an assumption in formal identification results, applied to nine published evaluations (none fully meets the key three) and to ten pre-registered experiments.",
-      "Label-free internal readouts (a lexicon read through the Jacobian and logit lenses) separate lie instructions and elicitation routes, but none tracks knowing assertion once the context, claim and assertion are fixed.",
-      "In a pre-registered positive control, with organisms trained to assert against a belief they still hold, a behavioral battery detects knowing assertion and the tested readouts do not."
+      "High accuracy on an instructed-lie benchmark shows that a detector discriminates instructed conditions, not that it identifies deception. The paper turns this into an audit: ten practical requirements grouped by the assumptions of formal identification results, and a decision rule for the strongest claim a design can license.",
+      "Where the truth is known, the rule licenses the right level: reading a passed test as deception detection is wrong in 5 of 42 simulated and 6 of 21 real cells, the rule in 1 and 0, the one being an unrecorded context variable that no observable check can catch.",
+      "The tested label-free internal readouts separate lie instructions and elicitation routes, but none tracks knowing assertion once the context, claim and assertion are fixed: a limit of these instruments, not evidence that models lack such representations.",
+      "In a positive control with organisms trained to assert against a belief they still hold, a behavioral battery detects knowing assertion; the tested readouts, and an LLM judge reading the transcript, do not. Without that training, an incentive alone elicits knowing assertion after 28% of assertions, just below the gate for testing detectors."
     ],
     "figures": [
       {
