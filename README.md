@@ -1,6 +1,6 @@
 # Lie-detection papers
 
-Static site for two preprints, served at <https://anupamme.github.io/lie-detection-papers/>.
+Static site for two preprints, served at <https://anupam-orbisai.github.io/lie-detection-papers/>.
 
 - `accuracy-audit/`: *What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral LLM Deception Benchmarks*
 - `benchmarks-identify/`: *What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection*
@@ -19,4 +19,4 @@ Each paper's text is in `scripts/papers.json` (title, TL;DR, figure captions); a
 papers' `sections/abstract.tex`. Requires `pandoc`, `pdftoppm` (poppler) and, with `--latex`, `latexmk`.
 Set `PAPERS_ROOT` if the paper directories live elsewhere.
 
-Code and data: <https://github.com/anupamme/adaptive_lie_detector>
+Code and data: not yet public.
