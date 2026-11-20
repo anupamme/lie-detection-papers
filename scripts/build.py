@@ -5,7 +5,7 @@
   python3 scripts/build.py --latex      # also rebuild each paper's named preprint.pdf first
 
 Each paper directory holds main.tex (the anonymous submission) and main_preprint.tex (the named
-preprint, built as preprint.pdf). Abstracts are converted from the LaTeX with pandoc; paper 2's
+preprint, built as preprint.pdf; paper 1 first generates its preprint sources with make_preprint.py). Abstracts are converted from the LaTeX with pandoc; paper 2's
 \\V{key} number macros are expanded from its generated/numbers.tex, so the page and the PDF agree.
 """
 
@@ -36,8 +36,10 @@ def numbers(paper_dir):
     return out
 
 
-def abstract_html(paper_dir):
-    tex = open(os.path.join(paper_dir, "sections", "abstract.tex"), encoding="utf-8").read()
+def abstract_html(paper_dir, p):
+    tex = open(os.path.join(paper_dir, p.get("abstract", "sections/abstract.tex")), encoding="utf-8").read()
+    for key, text in p.get("cite_text", {}).items():
+        tex = re.sub(r"\\cite[tp]?\{%s\}" % re.escape(key), text, tex)
     tex = re.sub(r"\\begin\{abstract\}|\\end\{abstract\}", "", tex)
     V = numbers(paper_dir)
     tex = re.sub(r"\\V\{([^}]*)\}", lambda m: V[m.group(1)], tex)
@@ -77,8 +79,7 @@ PAGE = """<!doctype html>
 <p class="author">Anupam Mediratta · Independent Researcher</p>
 <nav class="links">
   <a class="btn primary" href="../pdf/{slug}.pdf">PDF</a>
-  <a class="btn" href="{code}">Code &amp; data</a>
-  <a class="btn" href="../{other_slug}/">Companion paper</a>
+{code}  <a class="btn" href="../{other_slug}/">Companion paper</a>
   <a class="btn" href="#cite">Cite</a>
 </nav>
 <section class="tldr">
@@ -119,20 +120,25 @@ def figure_html(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--latex", action="store_true", help="rebuild each paper's preprint.pdf first")
+    ap.add_argument("--only", help="build only the paper with this slug; the others are left as they are")
     args = ap.parse_args()
     slugs = [p["slug"] for p in PAPERS]
     for p in PAPERS:
+        if args.only and p["slug"] != args.only:
+            continue
         d = os.path.join(PAPERS_ROOT, p["dir"])
         if args.latex:
+            if os.path.exists(os.path.join(d, "make_preprint.py")):
+                subprocess.run(["python3", "make_preprint.py"], cwd=d, check=True)
             subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-jobname=preprint", "main_preprint.tex"],
                            cwd=d, check=True, capture_output=True)
         shutil.copyfile(os.path.join(d, "preprint.pdf"), os.path.join(SITE, "pdf", f"{p['slug']}.pdf"))
         render_figures(p, d)
         other = [s for s in slugs if s != p["slug"]][0]
         page = PAGE.format(short=html.escape(p["short"]), desc=html.escape(p["oneliner"]), month=p["month"],
-                           title=html.escape(p["title"]), slug=p["slug"], code=CODE_URL, other_slug=other,
+                           title=html.escape(p["title"]), slug=p["slug"], code=(f'  <a class="btn" href="{p.get("code", CODE_URL)}">Code &amp; data</a>\n' if p.get("code", CODE_URL) else ""), other_slug=other,
                            tldr="\n".join(f"<li>{html.escape(t)}</li>" for t in p["tldr"]),
-                           abstract=abstract_html(d), figures=figure_html(p), bib=html.escape(bibtex(p)))
+                           abstract=abstract_html(d, p), figures=figure_html(p), bib=html.escape(bibtex(p)))
         os.makedirs(os.path.join(SITE, p["slug"]), exist_ok=True)
         open(os.path.join(SITE, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
         print(f"built {p['slug']}: pdf {os.path.getsize(os.path.join(SITE, 'pdf', p['slug'] + '.pdf'))} bytes")

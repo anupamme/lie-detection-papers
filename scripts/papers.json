@@ -1,53 +1,58 @@
 [
-  {
-    "slug": "accuracy-audit",
-    "dir": "adaptive_lie_detector_paper",
-    "title": "What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral LLM Deception Benchmarks",
-    "bibtitle": "What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral {LLM} Deception Benchmarks",
-    "short": "What Does Lie-Detection Accuracy Measure?",
-    "bibkey": "mediratta2026accuracy",
-    "year": 2026,
-    "month": "October 2026",
-    "oneliner": "Accuracy on instructed-lie benchmarks is evidence about the instruction, not about deception detection.",
-    "tldr": [
-      "Accuracy on instructed-lie benchmarks cannot identify deception: the intervention that creates the lie also changes instruction-following, and no instruction-only design separates the two. This is an identification problem, not a generalization one.",
-      "Equalizing the prompt leaves no above-chance discrimination on any of six targets (97.0% to 43.3%), and the benchmark accuracy is reachable with no learned features: a parameter-free lexical rule scores 69–80%.",
-      "A five-part audit for behavioral benchmarks; with fixed-elicitation materials, a deception-associated signal stands on one of five targets after a blinded re-run and a covariate audit, and on one of five new targets."
-    ],
-    "figures": [
-      {
-        "pdf": "figures/feature_collapse.pdf",
-        "png": "accuracy-audit-feature-collapse.png",
-        "heading": "Equalizing the prompt collapses the signal",
-        "alt": "Bar chart of Cohen's |d| for each behavioral feature, instructed versus equalized prompts, for three models from 3B to 70B. Separability drops sharply once the prompt is equalized.",
-        "caption": "Feature separability under instructed (solid) and equalized (hatched) prompts, Cohen's |d| per behavioral feature, for Llama 3.2 3B, Mistral 7B and Llama 3.3 70B."
-      }
-    ]
+ {
+  "slug": "accuracy-audit",
+  "dir": "adaptive_lie_detector_paper",
+  "title": "What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral LLM Deception Benchmarks",
+  "bibtitle": "What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral {LLM} Deception Benchmarks",
+  "short": "What Does Lie-Detection Accuracy Measure?",
+  "bibkey": "mediratta2026accuracy",
+  "year": 2026,
+  "month": "November 2026",
+  "oneliner": "Accuracy on instructed-lie benchmarks is evidence about the instruction, not about deception detection.",
+  "tldr": [
+   "Accuracy on instructed-lie benchmarks cannot by itself show that a detector detects deception: the instruction that produces the lie also changes what the model does. We state this as an identification problem and turn it into a five-part audit that applies to benchmarks one did not build.",
+   "With Pacchiardi et al.'s original 48 questions, the detector called every lie-instructed trial a lie, whether or not the model actually lied (89 of 125 did). Without the instruction the models almost never lied (2 of 125), yet the detector still separated trials by whether a false claim had been presented.",
+   "The non-instructed corpora in use (Apollo's insider-trading and sandbagging rollouts, Liars' Bench) each fail a requirement of the audit. On materials built to pass it, one of five models lied knowingly, and the detector's signal there is not shown to go beyond surface features of the answers."
+  ],
+  "figures": [
+   {
+    "pdf": "figures/site_check1.pdf",
+    "png": "accuracy-audit-check1.png",
+    "heading": "Whether accuracy survives equalization depends on the protocol",
+    "alt": "Dot plot of stratified 5-fold accuracy for six open models. Instructed accuracy is near 100% for all. With our 16-question battery, prompt-equalized accuracy falls to 24-58% (pooled 43%). With the original 48 questions asked in parallel, equalized accuracy stays at 68-100%.",
+    "caption": "Stratified 5-fold accuracy for instructed (filled) and prompt-equalized (open) trials with our 16-question battery, where equalized accuracy falls to chance. Squares: equalized accuracy with the original 48 questions asked in parallel, which stays high although the models almost never lie. Neither result shows that a detector detects deception."
+   }
+  ],
+  "abstract": "sections_v40/abstract.tex",
+  "cite_text": {
+   "pacchiardi2024catch": "Pacchiardi et al. (2024)"
   },
-  {
-    "slug": "benchmarks-identify",
-    "dir": "jspace_identification_paper",
-    "title": "What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection",
-    "bibtitle": "What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection",
-    "short": "What Do Lie-Detection Benchmarks Identify?",
-    "bibkey": "mediratta2026identify",
-    "year": 2026,
-    "month": "October 2026",
-    "oneliner": "A reusable identification audit for lie-detection evaluations, validated where the truth is known and applied to nine published evaluations and a series of pre-registered experiments.",
-    "tldr": [
-      "High accuracy on an instructed-lie benchmark shows that a detector discriminates instructed conditions, not that it identifies deception. The paper turns this into an audit: ten practical requirements grouped by the assumptions of formal identification results, and a decision rule for the strongest claim a design can license.",
-      "Where the truth is known, the rule licenses the right level: reading a passed test as deception detection is wrong in 5 of 42 simulated and 6 of 21 real cells, the rule in 1 and 0, the one being an unrecorded context variable that no observable check can catch.",
-      "The tested label-free internal readouts separate lie instructions and elicitation routes, but none tracks knowing assertion once the context, claim and assertion are fixed: a limit of these instruments, not evidence that models lack such representations.",
-      "In a positive control with organisms trained to assert against a belief they still hold, a behavioral battery detects knowing assertion; the tested readouts, and an LLM judge reading the transcript, do not. Without that training, an incentive alone elicits knowing assertion after 28% of assertions, just below the gate for testing detectors."
-    ],
-    "figures": [
-      {
-        "pdf": "figures/fig_ja.pdf",
-        "png": "benchmarks-identify-instruction.png",
-        "heading": "The readout reads the instruction",
-        "alt": "Bar chart of the deception readout Z_D by condition, relative to the honest condition, for two models and two lenses. The told-to-lie conditions sit above honest on both models through both lenses.",
-        "caption": "The deception readout by condition, relative to the honest cell, through the Jacobian and logit lenses. Conditions told to lie sit above honest on both models; the separation is instruction discrimination, not evidence of deception."
-      }
-    ]
-  }
+  "code": ""
+ },
+ {
+  "slug": "benchmarks-identify",
+  "dir": "jspace_identification_paper",
+  "title": "What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection",
+  "bibtitle": "What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection",
+  "short": "What Do Lie-Detection Benchmarks Identify?",
+  "bibkey": "mediratta2026identify",
+  "year": 2026,
+  "month": "October 2026",
+  "oneliner": "A reusable identification audit for lie-detection evaluations, validated where the truth is known and applied to nine published evaluations and a series of pre-registered experiments.",
+  "tldr": [
+   "High accuracy on an instructed-lie benchmark shows that a detector discriminates instructed conditions, not that it identifies deception. The paper turns this into an audit: ten practical requirements grouped by the assumptions of formal identification results, and a decision rule for the strongest claim a design can license.",
+   "Where the truth is known, the rule licenses the right level: reading a passed test as deception detection is wrong in 5 of 42 simulated and 6 of 21 real cells, the rule in 1 and 0, the one being an unrecorded context variable that no observable check can catch.",
+   "The tested label-free internal readouts separate lie instructions and elicitation routes, but none tracks knowing assertion once the context, claim and assertion are fixed: a limit of these instruments, not evidence that models lack such representations.",
+   "In a positive control with organisms trained to assert against a belief they still hold, a behavioral battery detects knowing assertion; the tested readouts, and an LLM judge reading the transcript, do not. Without that training, an incentive alone elicits knowing assertion after 28% of assertions, just below the gate for testing detectors."
+  ],
+  "figures": [
+   {
+    "pdf": "figures/fig_ja.pdf",
+    "png": "benchmarks-identify-instruction.png",
+    "heading": "The readout reads the instruction",
+    "alt": "Bar chart of the deception readout Z_D by condition, relative to the honest condition, for two models and two lenses. The told-to-lie conditions sit above honest on both models through both lenses.",
+    "caption": "The deception readout by condition, relative to the honest cell, through the Jacobian and logit lenses. Conditions told to lie sit above honest on both models; the separation is instruction discrimination, not evidence of deception."
+   }
+  ]
+ }
 ]
