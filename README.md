@@ -1,6 +1,6 @@
 # Lie-detection papers
 
-Static site for two preprints, served at <https://anupam-orbisai.github.io/lie-detection-papers/>.
+Static site for two preprints, served at <https://anupam-security.github.io/lie-detection-papers/>.
 
 - `accuracy-audit/`: *What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral LLM Deception Benchmarks*
 - `benchmarks-identify/`: *What Do Behavioral Lie-Detection Benchmarks Identify? An Empirical Audit of Deception Detection*

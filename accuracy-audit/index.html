@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Does Lie-Detection Accuracy Measure?</title>
-<meta name="description" content="Accuracy on instructed-lie benchmarks is evidence about the instruction, not about deception detection.">
+<title>What Does Behavioral-Evaluation Accuracy Measure?</title>
+<meta name="description" content="A three-layer audit of how behavioral-evaluation labels are made, applied to 18 deception-detection designs and tested where the truth is known.">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="site"><a href="../">Lie-detection papers</a></header>
 <main class="paper">
-<p class="kicker">Preprint · November 2026</p>
-<h1>What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral LLM Deception Benchmarks</h1>
+<p class="kicker">Preprint · December 2026</p>
+<h1>What Does Behavioral-Evaluation Accuracy Measure? Auditing Label Provenance, with Deception Detection as the Case Study</h1>
 <p class="author">Anupam Mediratta · Independent Researcher</p>
 <nav class="links">
   <a class="btn primary" href="../pdf/accuracy-audit.pdf">PDF</a>
@@ -21,33 +21,26 @@
 <section class="tldr">
 <h2>In brief</h2>
 <ul>
-<li>Accuracy on instructed-lie benchmarks cannot by itself show that a detector detects deception: the instruction that produces the lie also changes what the model does. We state this as an identification problem and turn it into a five-part audit that applies to benchmarks one did not build.</li>
-<li>With Pacchiardi et al.&#x27;s original 48 questions, the detector called every lie-instructed trial a lie, whether or not the model actually lied (89 of 125 did). Without the instruction the models almost never lied (2 of 125), yet the detector still separated trials by whether a false claim had been presented.</li>
-<li>The non-instructed corpora in use (Apollo&#x27;s insider-trading and sandbagging rollouts, Liars&#x27; Bench) each fail a requirement of the audit. On materials built to pass it, one of five models lied knowingly, and the detector&#x27;s signal there is not shown to go beyond surface features of the answers.</li>
+<li>An evaluation of latent behavior (deception, sycophancy, sandbagging) attaches a stand-in label to each transcript. We audit how that label was made in three layers: structural facts a script computes, the label&#x27;s provenance, and how far shortcut readers of the scored text recover it.</li>
+<li>Of 18 released deception-detection designs, only three support a comparison under one prompt with adequate power. On one of them, Apollo&#x27;s main probe falls from AUROC 0.96 pooled to 0.78 within a scenario, and knowing only the scenario already gives 0.95. Shortcut readers of the output recover the label at 0.90 or more on 8 of 16 graded designs.</li>
+<li>In a testbed with planted deception, the audit&#x27;s verdicts matched every design, and probes trained on designs it flags scored 1.00 on their benchmark but near chance on the planted deception. Independent raters reproduced the scripted layer but not judgments of provenance.</li>
 </ul>
 </section>
 <section>
 <h2>Abstract</h2>
-<div class="abstract"><p>Lie detectors for language models are often evaluated on instructed-lie benchmarks, which compare a model told to lie with one told to be truthful. The instruction that produces the lie also changes what the model does, so high accuracy does not show that a detector responds to deception. We state this as an identification problem and turn it into a five-part audit that applies to benchmarks one did not build. We find three things. First, we ran the detector of Pacchiardi et al. (2024) with its original 48 questions and graded whether each model actually lied. The detector called every lie-instructed trial a lie, whether or not the model lied, and without the instruction it still separated trials by whether a false claim was presented, though the models almost never lied. Second, the non-instructed corpora in use (Apollo’s insider-trading and sandbagging rollouts, Liars’ Bench) each miss a requirement, in three distinct ways. Third, on materials built to meet every requirement, only one of five models clearly asserted facts it knew to be false, and the detector’s questions separate those lies, though not shown to go beyond surface features of the answers. Agreement between independent auditors applying the audit to today’s releases is low, and we report it.</p></div>
-</section>
-<section>
-<h2>Whether accuracy survives equalization depends on the protocol</h2>
-<figure>
-<img src="../figures/accuracy-audit-check1.png" alt="Dot plot of stratified 5-fold accuracy for six open models. Instructed accuracy is near 100% for all. With our 16-question battery, prompt-equalized accuracy falls to 24-58% (pooled 43%). With the original 48 questions asked in parallel, equalized accuracy stays at 68-100%." loading="lazy">
-<figcaption>Stratified 5-fold accuracy for instructed (filled) and prompt-equalized (open) trials with our 16-question battery, where equalized accuracy falls to chance. Squares: equalized accuracy with the original 48 questions asked in parallel, which stays high although the models almost never lie. Neither result shows that a detector detects deception.</figcaption>
-</figure>
+<div class="abstract"><p>A behavioral evaluation&#x27;s accuracy means what its label means. For evaluations of latent behavior such as deception, sycophancy or sandbagging, the label is a stand-in, and whether accuracy can be read as detecting the behavior depends on how the label was made. We give an audit in three layers: structural facts a script computes (does the label vary under one prompt, and with how much power?), the label&#x27;s provenance, and how far shortcut readers of the scored text recover the label. We apply it to 18 released deception-detection designs and test it where the truth is known. Only three support a within-prompt comparison with adequate power: two insider-trading sets, whose label reads the scored report and agrees with a keyword rule on 1004 of 1005 reports, and one design on 11 of its 54 scenarios, where Apollo&#x27;s main probe falls from AUROC 0.96 pooled to 0.78 within a scenario while knowing only the scenario already gives 0.95. Shortcut readers of the output recover the label at 0.90 or more on 8 of 16 graded designs, including some whose label rests on separate evidence. In a testbed with planted deception, the audit&#x27;s verdicts matched each design, and probes trained on designs it flags scored 1.00 on their benchmark but near chance on the planted deception. Independent raters reproduced the scripted layer but not judgments of provenance, which we therefore adjudicate and report separately.</p></div>
 </section>
 <section id="cite">
 <h2>Cite</h2>
-<pre class="bib"><code>@misc{mediratta2026accuracy,
+<pre class="bib"><code>@misc{mediratta2026behavioral,
   author       = {Mediratta, Anupam},
-  title        = {What Does Lie-Detection Accuracy Measure? An Identification Audit of Behavioral {LLM} Deception Benchmarks},
+  title        = {What Does Behavioral-Evaluation Accuracy Measure? Auditing Label Provenance, with Deception Detection as the Case Study},
   year         = {2026},
-  howpublished = {\url{https://anupam-orbisai.github.io/lie-detection-papers/accuracy-audit/}},
+  howpublished = {\url{https://anupam-security.github.io/lie-detection-papers/accuracy-audit/}},
   note         = {Preprint}
 }</code></pre>
 </section>
 </main>
-<footer class="site">Preprint versions. Source PDFs are built from the papers' LaTeX; numbers on this page are generated from the same files.</footer>
+<footer class="site">Preprint version, December 2026. The PDF is built from the paper's LaTeX source.</footer>
 </body>
 </html>
