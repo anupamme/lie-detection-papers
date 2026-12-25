@@ -19,7 +19,7 @@ import subprocess
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAPERS_ROOT = os.environ.get("PAPERS_ROOT", "/Users/mediratta/code/paper_writing/AI-Researcher-align/output")
-BASE_URL = "https://anupam-security.github.io/lie-detection-papers"
+BASE_URL = "https://anupamme.github.io/lie-detection-papers"
 CODE_URL = ""  # no public code release yet; a paper may set "code" in papers.json
 PAPERS = json.load(open(os.path.join(SITE, "scripts", "papers.json"), encoding="utf-8"))
 
