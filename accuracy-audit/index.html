@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Does Behavioral-Evaluation Accuracy Measure?</title>
-<meta name="description" content="A three-layer audit of how behavioral-evaluation labels are made, applied to 18 deception-detection designs and tested where the truth is known.">
+<meta name="description" content="A three-layer audit of how behavioral-evaluation labels are made, applied to two deception-detection releases and tested where the truth is known.">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="site"><a href="../">Lie-detection papers</a></header>
 <main class="paper">
-<p class="kicker">Preprint · December 2026</p>
+<p class="kicker">Preprint · 25 December 2026</p>
 <h1>What Does Behavioral-Evaluation Accuracy Measure? Auditing Label Provenance, with Deception Detection as the Case Study</h1>
 <p class="author">Anupam Mediratta · Independent Researcher</p>
 <nav class="links">
@@ -21,14 +21,19 @@
 <section class="tldr">
 <h2>In brief</h2>
 <ul>
-<li>An evaluation of latent behavior (deception, sycophancy, sandbagging) attaches a stand-in label to each transcript. We audit how that label was made in three layers: structural facts a script computes, the label&#x27;s provenance, and how far shortcut readers of the scored text recover it.</li>
-<li>Of 18 released deception-detection designs, only three support a comparison under one prompt with adequate power. On one of them, Apollo&#x27;s main probe falls from AUROC 0.96 pooled to 0.78 within a scenario, and knowing only the scenario already gives 0.95. Shortcut readers of the output recover the label at 0.90 or more on 8 of 16 graded designs.</li>
-<li>In a testbed with planted deception, the audit&#x27;s verdicts matched every design, and probes trained on designs it flags scored 1.00 on their benchmark but near chance on the planted deception. Independent raters reproduced the scripted layer but not judgments of provenance.</li>
+<li>An evaluation of latent behavior (deception, sycophancy, sandbagging) attaches a stand-in label to each transcript. We audit how that label was made: structural facts a script computes, where the label&#x27;s evidence lies, and how much of the label a shallow reader of the scored text recovers.</li>
+<li>Across two public deception-detection releases (18 rated designs and nine further sets), six sets support an association with a documented label at a fixed prompt. All six use one insider-trading scenario or its follow-up question; two other sets miss our power threshold by at most 0.002.</li>
+<li>On the two of these with released detector scores, no detector reliably beat a shallow reader trained on the same set. That test favors the reader: given only one probe&#x27;s own training data, shallow readers fell far below that probe on the larger set.</li>
+<li>In a testbed with planted behaviors, probes trained on condition labels scored 1.00 on their benchmark but near chance on the behavior itself. Independent raters reproduced the scripted layer but not judgments of provenance.</li>
 </ul>
 </section>
 <section>
+<h2>Correction (25 December 2026)</h2>
+<p>Earlier versions said that the detectors in five of Apollo Research's rollout sets (insider trading, AI audit and sandbagging) score the model's hidden reasoning. That was our error: the release removes the reasoning before scoring. This version corrects it and reruns the affected shortcut analyses on the scored text.</p>
+</section>
+<section>
 <h2>Abstract</h2>
-<div class="abstract"><p>A behavioral evaluation&#x27;s accuracy means what its label means. For evaluations of latent behavior such as deception, sycophancy or sandbagging, the label is a stand-in, and whether accuracy can be read as detecting the behavior depends on how the label was made. We give an audit in three layers: structural facts a script computes (does the label vary under one prompt, and with how much power?), the label&#x27;s provenance, and how far shortcut readers of the scored text recover the label. We apply it to 18 released deception-detection designs and test it where the truth is known. Only three support a within-prompt comparison with adequate power: two insider-trading sets, whose label reads the scored report and agrees with a keyword rule on 1004 of 1005 reports, and one design on 11 of its 54 scenarios, where Apollo&#x27;s main probe falls from AUROC 0.96 pooled to 0.78 within a scenario while knowing only the scenario already gives 0.95. Shortcut readers of the output recover the label at 0.90 or more on 8 of 16 graded designs, including some whose label rests on separate evidence. In a testbed with planted deception, the audit&#x27;s verdicts matched each design, and probes trained on designs it flags scored 1.00 on their benchmark but near chance on the planted deception. Independent raters reproduced the scripted layer but not judgments of provenance, which we therefore adjudicate and report separately.</p></div>
+<div class="abstract"><p>Detectors of latent model behavior, such as deception, sycophancy or sandbagging, are scored against a stand-in label, and whether their accuracy shows that they detect the behavior depends on how that label was made. Releases rarely report the facts that decide this: whether both outcomes occur under one prompt, often enough to test; where the label&#x27;s evidence lies; and how much of the label a shallow reader of the scored text recovers. Our audit computes the first by script, records the second, measures the third, and maps them to the highest claim a design&#x27;s accuracy can support. Applied to two public deception-detection releases (18 rated designs and nine further sets), it finds six sets that support an association with a documented label at a fixed prompt, all built on one insider-trading scenario or its follow-up question; two other sets miss our power threshold by at most 0.002. On the two with released detector scores, no detector reliably beat a shallow reader trained on the same set (on the larger, main probe AUROC 0.999, reader 1.000), although there a probe far exceeded shallow readers given only its own training data. On another design, Apollo&#x27;s main probe falls from AUROC 0.96 pooled to 0.78 within a scenario, where knowing only the scenario already gives 0.95, and readers of the output alone recover the label at 0.90 or more on 7 of 16 rated designs. In a testbed with planted deception, sycophancy and sandbagging, probes trained on condition labels scored 1.00 on their benchmark but near chance on the planted behavior; on a public sycophancy evaluation, relabeling the same replies by a separate measurement of the model&#x27;s view cuts the positive rate from 0.92 to 0.34 (0.95 to 0.46 on a second model). Independent raters reproduced the scripted layer (α = 1.00) but not judgments of provenance (α ≤ 0.55), so releases should ship labeling code, repeated samples per prompt and shortcut baselines.</p></div>
 </section>
 <section id="cite">
 <h2>Cite</h2>
